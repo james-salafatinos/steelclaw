@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STEELCLAW — Command Center</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <!-- Three.js canvas -->
+    <canvas id="scene"></canvas>
+
+    <!-- Top bar -->
+    <div id="topbar">
+      <div class="logo">⚔️ STEELCLAW</div>
+      <div class="status" id="connectionStatus">Connecting...</div>
+    </div>
+
+    <!-- Agent panel (right side) -->
+    <div id="agentPanel">
+      <h2>AGENTS</h2>
+      <div id="agentList"></div>
+    </div>
+
+    <!-- Chat panel (bottom) -->
+    <div id="chatPanel">
+      <div id="chatLog"></div>
+      <div id="chatInputArea">
+        <select id="chatTarget">
+          <option value="all">@everyone</option>
+        </select>
+        <input type="text" id="chatInput" placeholder="Send a message or task..." autocomplete="off">
+        <button id="chatSend">▶</button>
+      </div>
+    </div>
+
+    <!-- Agent Detail Modal -->
+    <div id="agentModal" class="modal hidden">
+      <div class="modal-overlay"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="modal-agent-info">
+            <div class="modal-avatar" id="modalAvatar">K</div>
+            <div>
+              <h2 id="modalName">Agent</h2>
+              <div class="modal-title" id="modalTitle">Title</div>
+            </div>
+          </div>
+          <button class="modal-close" id="modalClose">&times;</button>
+        </div>
+        <div class="modal-tabs">
+          <button class="tab active" data-tab="goals">Goals</button>
+          <button class="tab" data-tab="personality">Personality</button>
+          <button class="tab" data-tab="memory">Memory</button>
+          <button class="tab" data-tab="skills">Skills</button>
+        </div>
+        <div class="modal-body">
+          <!-- Goals Tab -->
+          <div class="tab-content active" id="tab-goals">
+            <div class="goal-add-form">
+              <input type="text" id="goalInput" placeholder="Add a goal..." autocomplete="off">
+              <select id="goalPriority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+                <option value="critical">Critical</option>
+              </select>
+              <button id="goalAdd">+ Add</button>
+            </div>
+            <div id="goalList" class="goal-list"></div>
+          </div>
+          <!-- Personality Tab -->
+          <div class="tab-content" id="tab-personality">
+            <div id="personalityContent"></div>
+          </div>
+          <!-- Memory Tab -->
+          <div class="tab-content" id="tab-memory">
+            <div id="memoryContent"></div>
+          </div>
+          <!-- Skills Tab -->
+          <div class="tab-content" id="tab-skills">
+            <div id="skillsContent"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group Goals Panel (bottom-right) -->
+    <div id="goalsPanel">
+      <div class="goals-header">
+        <h2>GROUP GOALS</h2>
+        <button id="goalsAddBtn" title="Add goal">+</button>
+      </div>
+      <div id="goalsAddForm" class="goals-add-form hidden">
+        <input type="text" id="goalsInput" placeholder="Describe a group goal..." autocomplete="off">
+        <button id="goalsSubmit">Add</button>
+      </div>
+      <div id="goalsList" class="goals-list"></div>
+    </div>
+
+    <!-- Agent tooltip -->
+    <div id="agentTooltip" class="hidden"></div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
